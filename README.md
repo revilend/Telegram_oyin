@@ -149,7 +149,7 @@ Mini App Telegram ichida ochiladi va mobil ekranga moslashadi. Quyida lokal demo
 - **Boshqaruv:** mobil joystik hamda SAKRA / Jetpack / Slow-Mo tugmalari; kompyuterda `WASD`, `Space`, `F`, `T`, `Q/E`, `R`.
 - **Do‘kon:** uchta lobbida (0 m, 1000 m, 2000 m) qahramonlar, jetpack va doimiy kuchaytirishlar.
 - **Saqlash:** tangalar, rekord, FOV va sezgirlik `localStorage` da — bu serverdagi balansga bog‘lanmagan, qurilmaga tegishli.
-- **Resurslar lokal:** three.js r128, GLTFLoader, 12 ta GLB model va 4 ta musiqa treki `webapp/onlyup/` ichida; tashqi CDN’ga bog‘liqlik yo‘q (faqat rasmiy `telegram.org` WebApp SDK).
+- **Resurslar lokal:** three.js r128, GLTFLoader, 12 ta GLB model va 4 ta musiqa treki `webapp/onlyup/` ichida; tashqi CDN’ga bog‘liqlik yo‘q (faqat rasmiy `telegram.org` WebApp SDK). Treklar 96 kbps MP3 ga siqilgan (23,7 MB → 9,7 MB, −59%), davomiyligi va kanallari o‘zgarmagan.
 - **Telegram integratsiyasi:** `Telegram.WebApp.expand()`, Back Button, «← Orqaga» tugmasi va `Escape` — hammasi Mini App’ga qaytaradi.
 - **Atributsiya:** musiqa — Kevin MacLeod (incompetech.com), CC BY 4.0; three.js — MIT; GLB modellar — three.js va Khronos `glTF-Sample-Assets` namunaviy aktivlari.
 
