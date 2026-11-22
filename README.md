@@ -150,6 +150,7 @@ Mini App Telegram ichida ochiladi va mobil ekranga moslashadi. Quyida lokal demo
 - **Do‘kon:** uchta lobbida (0 m, 1000 m, 2000 m) qahramonlar, jetpack va doimiy kuchaytirishlar.
 - **Saqlash:** tangalar, rekord, FOV va sezgirlik `localStorage` da — bu serverdagi balansga bog‘lanmagan, qurilmaga tegishli.
 - **Resurslar lokal:** three.js r128, GLTFLoader, 12 ta GLB model va 4 ta musiqa treki `webapp/onlyup/` ichida; tashqi CDN’ga bog‘liqlik yo‘q (faqat rasmiy `telegram.org` WebApp SDK). Treklar 96 kbps MP3 ga siqilgan (23,7 MB → 9,7 MB, −59%), davomiyligi va kanallari o‘zgarmagan.
+- **Onlayn maydon:** `/onlyup/` ochilganda brauzer `/api/onlyup/live` WebSocket kanaliga ulanadi (`api/routers/onlyup_live.py`); barcha o‘yinchilar bitta umumiy maydonda bir-birini ko‘radi, ism esa tepasida imzolangan `initData`dan olingan Telegram niki bilan chiziladi. Pozitsiya sekundiga 10 marta yuboriladi, server koordinatalarni chegaralaydi (±120 m, 0–2100 m), 25 xabar/s limiti va 45 s jim ulanish uzilishi bor.
 - **Telegram integratsiyasi:** `Telegram.WebApp.expand()`, Back Button, «← Orqaga» tugmasi va `Escape` — hammasi Mini App’ga qaytaradi.
 - **Atributsiya:** musiqa — Kevin MacLeod (incompetech.com), CC BY 4.0; three.js — MIT; GLB modellar — three.js va Khronos `glTF-Sample-Assets` namunaviy aktivlari.
 

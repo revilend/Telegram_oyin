@@ -4703,6 +4703,9 @@
         playerGroup.position.copy(state.pos);
         playerGroup.rotation.y = state.facingAngle;
 
+        // Onlayn: boshqa o'yinchilarni silliq ko'chirish va pozitsiya yuborish
+        OnlyUpLive.tick(dt);
+
         const horizSpeed = Math.hypot(state.vel.x, state.vel.z);
         if (charMixer) {
           charMixer.update(dt);
@@ -4849,6 +4852,240 @@
 
         renderer.render(scene, camera);
       }
+
+      // --- Onlayn rejim: bitta umumiy maydon, ismlar Telegram'dan ---
+      const OnlyUpLive = {
+        socket: null,
+        connected: false,
+        players: new Map(),
+        sendAccum: 0,
+        pingAccum: 0,
+        retries: 0,
+        badge: null,
+
+        identity() {
+          const tg = window.Telegram && window.Telegram.WebApp;
+          const user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || {};
+          // Telegram tashqarisida (brauzerda sinov) ?user_id=&name= ishlatiladi;
+          // server buni faqat ALLOW_GUEST_AUTH yoqilganda qabul qiladi.
+          const query = new URLSearchParams(location.search);
+          const tgName = [user.first_name, user.last_name].filter(Boolean).join(' ') || user.username || '';
+          return {
+            initData: (tg && tg.initData) || '',
+            userId: user.id || Number(query.get('user_id')) || 0,
+            name: tgName || query.get('name') || ''
+          };
+        },
+
+        socketUrl() {
+          const id = this.identity();
+          const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+          const params = new URLSearchParams();
+          if (id.initData) params.set('init_data', id.initData);
+          if (id.userId) params.set('user_id', String(id.userId));
+          if (id.name) params.set('name', id.name);
+          const query = params.toString();
+          return proto + '//' + location.host + '/api/onlyup/live' + (query ? '?' + query : '');
+        },
+
+        connect() {
+          try {
+            this.socket = new WebSocket(this.socketUrl());
+          } catch (e) {
+            return;
+          }
+          this.socket.addEventListener('open', () => {
+            this.connected = true;
+            this.retries = 0;
+          });
+          this.socket.addEventListener('message', (event) => {
+            let data = null;
+            try { data = JSON.parse(event.data); } catch (e) { return; }
+            this.handle(data);
+          });
+          this.socket.addEventListener('close', () => {
+            this.connected = false;
+            this.clearPlayers();
+            this.scheduleReconnect();
+          });
+          this.socket.addEventListener('error', () => {});
+        },
+
+        scheduleReconnect() {
+          if (this.retries >= 4) return;
+          const delay = 1500 * Math.pow(2, this.retries);
+          this.retries += 1;
+          setTimeout(() => this.connect(), delay);
+        },
+
+        handle(msg) {
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'welcome') {
+            this.clearPlayers();
+            (msg.players || []).forEach((p) => this.addPlayer(p));
+            this.updateBadge(msg.online);
+          } else if (msg.type === 'join') {
+            if (msg.player) this.addPlayer(msg.player);
+            this.updateBadge(msg.online);
+          } else if (msg.type === 'move') {
+            const entry = this.players.get(msg.id);
+            if (entry) {
+              entry.target.set(msg.x, msg.y, msg.z);
+              entry.ry = msg.ry;
+            }
+          } else if (msg.type === 'leave') {
+            this.removePlayer(msg.id);
+            this.updateBadge(msg.online);
+          }
+        },
+
+        labelSprite(name) {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 128;
+          const ctx = canvas.getContext('2d');
+          const text = name.length > 16 ? name.slice(0, 15) + '…' : name;
+          ctx.fillStyle = 'rgba(10, 16, 30, 0.78)';
+          const w = 480, h = 96, x = 16, y = 16, r = 34;
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+          ctx.fill();
+          ctx.font = 'bold 54px system-ui, -apple-system, "Segoe UI", sans-serif';
+          ctx.fillStyle = '#f8fafc';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, 256, 66);
+          const texture = new THREE.CanvasTexture(canvas);
+          texture.minFilter = THREE.LinearFilter;
+          const sprite = new THREE.Sprite(
+            new THREE.SpriteMaterial({ map: texture, transparent: true, depthTest: false })
+          );
+          sprite.scale.set(2.1, 0.52, 1);
+          sprite.position.y = 2.2;
+          sprite.renderOrder = 10;
+          return sprite;
+        },
+
+        addPlayer(player) {
+          if (!player || !player.id) return;
+          if (this.identity().userId && player.id === this.identity().userId) return;
+          if (this.players.has(player.id)) {
+            this.removePlayer(player.id);
+          }
+          const group = new THREE.Group();
+          const color = new THREE.Color().setHSL(((player.id * 47) % 360) / 360, 0.62, 0.55);
+          const body = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.32, 0.42, 1.05, 12),
+            new THREE.MeshStandardMaterial({ color: color, roughness: 0.55, metalness: 0.15 })
+          );
+          body.position.y = 0.62;
+          body.castShadow = true;
+          const head = new THREE.Mesh(
+            new THREE.SphereGeometry(0.3, 16, 12),
+            new THREE.MeshStandardMaterial({ color: 0xf1c9a5, roughness: 0.8 })
+          );
+          head.position.y = 1.42;
+          head.castShadow = true;
+          group.add(body);
+          group.add(head);
+          group.add(this.labelSprite(String(player.name || 'O\'yinchi')));
+          group.position.set(player.x, player.y, player.z);
+          group.rotation.y = player.ry || 0;
+          scene.add(group);
+          this.players.set(player.id, {
+            group: group,
+            target: new THREE.Vector3(player.x, player.y, player.z),
+            ry: player.ry || 0
+          });
+        },
+
+        removePlayer(id) {
+          const entry = this.players.get(id);
+          if (!entry) return;
+          scene.remove(entry.group);
+          entry.group.traverse((node) => {
+            if (node.geometry) node.geometry.dispose();
+            if (node.material) {
+              if (node.material.map) node.material.map.dispose();
+              node.material.dispose();
+            }
+          });
+          this.players.delete(id);
+        },
+
+        clearPlayers() {
+          Array.from(this.players.keys()).forEach((id) => this.removePlayer(id));
+        },
+
+        updateBadge(online) {
+          const count = Number(online) || this.players.size + 1;
+          if (!this.badge) {
+            const el = document.createElement('div');
+            el.id = 'rgOnline';
+            el.style.cssText =
+              'position:fixed;right:calc(10px + env(safe-area-inset-right,0px));' +
+              'top:calc(215px + env(safe-area-inset-top,0px));z-index:60;padding:5px 10px;' +
+              'border-radius:999px;background:rgba(12,18,32,.72);' +
+              'border:1px solid rgba(148,163,184,.28);color:#f8fafc;' +
+              'font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;' +
+              'backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);' +
+              'pointer-events:none;opacity:0;transition:opacity .25s';
+            document.body.appendChild(el);
+            this.badge = el;
+          }
+          this.badge.textContent = '👥 ' + count + ' onlayn';
+          this.badge.style.opacity = '1';
+        },
+
+        send() {
+          if (!this.connected || !this.socket || this.socket.readyState !== 1) return;
+          this.socket.send(JSON.stringify({
+            type: 'move',
+            x: +state.pos.x.toFixed(2),
+            y: +state.pos.y.toFixed(2),
+            z: +state.pos.z.toFixed(2),
+            ry: +state.facingAngle.toFixed(3)
+          }));
+        },
+
+        tick(dt) {
+          if (this.connected) {
+            this.sendAccum += dt;
+            if (this.sendAccum >= 0.1) {
+              this.sendAccum = 0;
+              this.send();
+            }
+            if (!state.started) {
+              this.pingAccum += dt;
+              if (this.pingAccum >= 20) {
+                this.pingAccum = 0;
+                if (this.socket && this.socket.readyState === 1) {
+                  this.socket.send(JSON.stringify({ type: 'ping' }));
+                }
+              }
+            } else {
+              this.pingAccum = 0;
+            }
+          }
+          this.players.forEach((entry) => {
+            entry.group.position.lerp(entry.target, Math.min(1, 12 * dt));
+            let diff = entry.ry - entry.group.rotation.y;
+            diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+            entry.group.rotation.y += diff * Math.min(1, 10 * dt);
+          });
+        }
+      };
+
+      window.__onlyUpLive = OnlyUpLive;
+      OnlyUpLive.connect();
+      window.addEventListener('pagehide', () => {
+        if (OnlyUpLive.socket) OnlyUpLive.socket.close();
+      });
 
       requestAnimationFrame(animate);
     });
