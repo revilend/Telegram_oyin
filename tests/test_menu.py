@@ -209,7 +209,7 @@ class MenuHandlerTest(MenuTestCase):
             self.assertIn(name, answer)
         self.assertIn("guruh", answer.lower())
         keyboard = message.markups[-1].inline_keyboard
-        self.assertEqual(len(keyboard), 7)
+        self.assertEqual(len(keyboard), 8)
         self.assertIn("startgroup=true", keyboard[-1][0].url)
 
     def test_missions_button_shows_tasks(self) -> None:

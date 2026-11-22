@@ -309,6 +309,33 @@ HANDLER_STRINGS: dict[str, dict[str, str]] = {
     "catalog_btn_alias": {"uz": "🐊 Alias / Krokodil — /alias", "ru": "🐊 Alias / Крокодил — /alias", "en": "🐊 Alias / Crocodile — /alias"},
     "catalog_btn_bomb": {"uz": "💣 Portlovçi Bomba — /bomb", "ru": "💣 Взрывная бомба — /bomb", "en": "💣 Ticking Bomb — /bomb"},
     "catalog_btn_tournaments": {"uz": "🏆 Haftalik turnirlar", "ru": "🏆 Еженедельные турниры", "en": "🏆 Weekly tournaments"},
+    "catalog_btn_onlyup": {"uz": "🏔️ Faqat Tepaga! — 3D parkur", "ru": "🏔️ Только вверх! — 3D-паркур", "en": "🏔️ Only Up! — 3D parkour"},
+    "catalog_onlyup": {
+        "uz": (
+            "🏔️ Faqat Tepaga! — 2000 metrlik 3D parkur.\n\n"
+            "• Yakka o‘yinchi: Mini App’da ochiladi, xona kodi kerak emas.\n"
+            "• 0–1000 m: O‘tloq, Shahar, Bulutlar va Stratosfera; 1000–2000 m: Oy orbitasi, Mars, Saturn va Galaktika cho‘qqisi.\n"
+            "• Jetpack (50 m), Slow-Mo, havo halqalari, sandiqlar va lazerlar.\n"
+            "• Tangalar va rekord qurilmada saqlanadi.\n\n"
+            "Pastdagi tugma bilan oching."
+        ),
+        "ru": (
+            "🏔️ Только вверх! — 3D-паркур на 2000 метров.\n\n"
+            "• Одиночная игра: открывается в Mini App, код комнаты не нужен.\n"
+            "• 0–1000 м: луг, город, облака и стратосфера; 1000–2000 м: орбита Луны, Марс, Сатурн и галактическая вершина.\n"
+            "• Джетпак (50 м), Slow-Mo, воздушные кольца, сундуки и лазеры.\n"
+            "• Монеты и рекорд хранятся на устройстве.\n\n"
+            "Откройте кнопкой ниже."
+        ),
+        "en": (
+            "🏔️ Only Up! — a 2000-metre 3D parkour.\n\n"
+            "• Single player: opens in the Mini App, no room code needed.\n"
+            "• 0–1000 m: meadow, city, clouds and stratosphere; 1000–2000 m: moon orbit, Mars, Saturn and the galactic summit.\n"
+            "• Jetpack (50 m), Slow-Mo, air rings, chests and lasers.\n"
+            "• Coins and your record are stored on the device.\n\n"
+            "Open it with the button below."
+        ),
+    },
     "catalog_btn_add_group": {"uz": "➕ Botni guruhga qöşiş", "ru": "➕ Добавить бота в группу", "en": "➕ Add the bot to a group"},
     "catalog_btn_add_group_small": {"uz": "➕ Guruhga qöşiş", "ru": "➕ Добавить в группу", "en": "➕ Add to group"},
     # --- Do'kon -----------------------------------------------------------

@@ -17,7 +17,7 @@
       nav_profile: "Profilim",
       games_title: "Öyinlar",
       games_sub: "Döstlar bilan birga öynang. Xona kodi yoki guruh havolasi orqali kiring.",
-      games_count: "5 ta öyin mavjud",
+      games_count: "6 ta öyin mavjud",
       active_badge: "Faol (5)",
       join_by_code: "Xona kodi bilan kiriş",
       join_placeholder: "BNK482 / MAF123 / SPY123 / BMB123",
@@ -89,7 +89,9 @@
       game_alias_name: "Alias / Krokodil",
       game_alias_desc: "Tezkor söz tuşuntiriş va topiş poygasi. Guruhda /alias bilan boşlang.",
       game_bomb_name: "Portlovçi Bomba",
-      game_bomb_desc: "Kartan ol, bombani defuz qil va raqiblaringdan qutqar. Kutilmagan burilishlar kafolatlangan."
+      game_bomb_desc: "Kartan ol, bombani defuz qil va raqiblaringdan qutqar. Kutilmagan burilishlar kafolatlangan.",
+      game_onlyup_name: "Faqat Tepaga!",
+      game_onlyup_desc: "0 metrdan 2000 metrgacha 3D parkur: sakraş, jetpack va kosmos bosqichlari."
     },
     ru: {
       nav_games: "Игры",
@@ -98,7 +100,7 @@
       nav_profile: "Мой профиль",
       games_title: "Игры",
       games_sub: "Играйте с друзьями. Войдите по коду комнаты или ссылке группы.",
-      games_count: "Доступно 5 игр",
+      games_count: "Доступно 6 игр",
       active_badge: "Активно (5)",
       join_by_code: "Вход по коду комнаты",
       join_placeholder: "BNK482 / MAF123 / SPY123 / BMB123",
@@ -170,7 +172,9 @@
       game_alias_name: "Alias / Крокодил",
       game_alias_desc: "Быстрые объяснения слов и гонка угадывания. Начните командой /alias.",
       game_bomb_name: "Взрывная бомба",
-      game_bomb_desc: "Тяни карту, обезвреживай бомбу и спасайся от соперников. Неожиданные повороты гарантированы."
+      game_bomb_desc: "Тяни карту, обезвреживай бомбу и спасайся от соперников. Неожиданные повороты гарантированы.",
+      game_onlyup_name: "Только вверх!",
+      game_onlyup_desc: "3D-паркур от 0 до 2000 метров: прыжки, джетпак и космические уровни."
     },
     en: {
       nav_games: "Games",
@@ -179,7 +183,7 @@
       nav_profile: "My Profile",
       games_title: "Games",
       games_sub: "Play with friends. Join by room code or group link.",
-      games_count: "5 games available",
+      games_count: "6 games available",
       active_badge: "Active (5)",
       join_by_code: "Join by Room Code",
       join_placeholder: "BNK482 / MAF123 / SPY123 / BMB123",
@@ -251,7 +255,9 @@
       game_alias_name: "Alias / Crocodile",
       game_alias_desc: "Fast word explaining and guessing race. Start with /alias.",
       game_bomb_name: "Ticking Bomb",
-      game_bomb_desc: "Draw a card, defuse the bomb and dodge your rivals. Surprise twists guaranteed."
+      game_bomb_desc: "Draw a card, defuse the bomb and dodge your rivals. Surprise twists guaranteed.",
+      game_onlyup_name: "Only Up!",
+      game_onlyup_desc: "A 3D parkour from 0 to 2000 metres: jump, jetpack and space levels."
     }
   };
 

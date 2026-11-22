@@ -17,6 +17,7 @@ from aiogram.types import (
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     Message,
+    WebAppInfo,
 )
 
 from bot.config import get_config
@@ -31,6 +32,7 @@ MAFIA_CALLBACK = "catalog_mafia"
 SPY_CALLBACK = "catalog_spy"
 ALIAS_CALLBACK = "catalog_alias"
 BOMB_CALLBACK = "catalog_bomb"
+ONLYUP_CALLBACK = "catalog_onlyup"
 BACK_CALLBACK = "catalog_back"
 
 
@@ -43,6 +45,7 @@ def catalog_keyboard(language: str = "uz") -> InlineKeyboardMarkup:
         ("catalog_btn_spy", SPY_CALLBACK),
         ("catalog_btn_alias", ALIAS_CALLBACK),
         ("catalog_btn_bomb", BOMB_CALLBACK),
+        ("catalog_btn_onlyup", ONLYUP_CALLBACK),
         ("catalog_btn_tournaments", "tournaments_open"),
     )
     rows = [
@@ -76,6 +79,31 @@ def detail_keyboard(language: str = "uz") -> InlineKeyboardMarkup:
                     text=t(language, "catalog_back"), callback_data=BACK_CALLBACK
                 )
             ],
+        ]
+    )
+
+
+def onlyup_url() -> str:
+    """Mini App ichidagi statik sahifaga to'liq havola."""
+    return f"{get_config().mini_app_url.rstrip('/')}/onlyup/"
+
+
+def onlyup_keyboard(language: str = "uz", *, web_app: bool = True) -> InlineKeyboardMarkup:
+    """«Faqat Tepaga!» ni ochish va katalogga qaytish tugmalari.
+
+    Yakka o'yinchi bo'lgani uchun xona kodi kerak emas: ``web_app`` tugmasi
+    Mini App ichida ochadi, guruhda yoki eski mijozda oddiy havola ishlatiladi.
+    """
+    url = onlyup_url()
+    open_button = (
+        InlineKeyboardButton(text=t(language, "catalog_btn_onlyup"), web_app=WebAppInfo(url=url))
+        if web_app and url.startswith("https://")
+        else InlineKeyboardButton(text=t(language, "catalog_btn_onlyup"), url=url)
+    )
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [open_button],
+            [InlineKeyboardButton(text=t(language, "catalog_back"), callback_data=BACK_CALLBACK)],
         ]
     )
 
@@ -151,6 +179,34 @@ async def show_bomb(callback: CallbackQuery) -> None:
     language = resolve_language(callback.from_user.id, getattr(callback.from_user, 'language_code', None))
     await callback.answer()
     await _edit_or_send(callback, t(language, "catalog_bomb"), detail_keyboard(language))
+
+
+@router.callback_query(F.data == ONLYUP_CALLBACK)
+async def show_onlyup(callback: CallbackQuery) -> None:
+    """«Faqat Tepaga!» — Mini App'dagi 3D parkurga o'tish.
+
+    ``web_app`` tugmasini guruh chatlari va eski mijozlar qabul qilmaydi:
+    ``TelegramBadRequest`` bo'lsa, oddiy havola bilan qayta yuboriladi.
+    """
+    language = resolve_language(callback.from_user.id, getattr(callback.from_user, 'language_code', None))
+    await callback.answer()
+    text = t(language, "catalog_onlyup")
+    message = callback.message
+    for web_app in (True, False):
+        keyboard = onlyup_keyboard(language, web_app=web_app)
+        try:
+            if message is not None and hasattr(message, "edit_text"):
+                await message.edit_text(text, reply_markup=keyboard)
+            else:
+                await callback.bot.send_message(
+                    callback.message.chat.id if callback.message else callback.from_user.id,
+                    text,
+                    reply_markup=keyboard,
+                )
+            return
+        except TelegramBadRequest:
+            # Guruhda yoki eski mijozda web_app qabul qilinmadi — havolaga o'tamiz.
+            continue
 
 
 @router.callback_query(F.data == BACK_CALLBACK)

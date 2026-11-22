@@ -4,7 +4,7 @@
 
 ### Telegram Bot + Mini App (TMA) ko‘p o‘yinchi stol o‘yinlari platformasi
 
-Bitta Telegram bot, bitta FastAPI server va bitta zamonaviy Mini App — Bunker, Mafiya, Josus, Alias va Portlovchi Bomba uchun to‘liq o‘yin, iqtisodiyot va turnir ekotizimi.
+Bitta Telegram bot, bitta FastAPI server va bitta zamonaviy Mini App — Bunker, Mafiya, Josus, Alias, Portlovchi Bomba va Faqat Tepaga! uchun to‘liq o‘yin, iqtisodiyot va turnir ekotizimi.
 
 [![Telegram Bot](https://img.shields.io/badge/Telegram-@revilend__gamesbot-26A5E4?logo=telegram&logoColor=white)](https://t.me/revilend_gamesbot)
 [![Mini App](https://img.shields.io/badge/Mini%20App-@revilend__gamesbot-8B5CF6?logo=telegram&logoColor=white)](https://t.me/revilend_gamesbot?startapp)
@@ -61,7 +61,7 @@ Platforma bitta jarayonda ishlaydi:
 
 ### Asosiy imkoniyatlar
 
-- 🎮 5 ta to‘liq o‘yin rejimi
+- 🎮 6 ta to‘liq o‘yin rejimi (5 ta stol o‘yini + yakka o‘yinchi 3D parkur)
 - ⚡ WebSocket orqali real vaqt yangilanishlari
 - 🪙 Server-side tanga balansi va xarid tarixi
 - 🛍️ Do‘kon, boosterlar, ramkalar va unvonlar
@@ -85,7 +85,7 @@ Mini App Telegram ichida ochiladi va mobil ekranga moslashadi. Quyida lokal demo
 | O‘yinlar | Do‘kon | Profil |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/mini-app-home.png" alt="Mini App o‘yinlar ekrani" width="240"> | <img src="docs/screenshots/mini-app-shop.png" alt="Mini App do‘kon ekrani" width="240"> | <img src="docs/screenshots/mini-app-profile.png" alt="Mini App profil ekrani" width="240"> |
-| 5 ta o‘yin, xona kodi va jamoa bilan o‘ynash | Tanga paketlari, boosterlar, ramkalar va unvonlar | Balans, daraja, statistika va do‘stlarni taklif qilish |
+| 6 ta o‘yin, xona kodi va jamoa bilan o‘ynash | Tanga paketlari, boosterlar, ramkalar va unvonlar | Balans, daraja, statistika va do‘stlarni taklif qilish |
 
 | Reyting | O‘yin xonasi |
 |:---:|:---:|
@@ -103,6 +103,7 @@ Mini App Telegram ichida ochiladi va mobil ekranga moslashadi. Quyida lokal demo
 | 🕶️ **Josus (Spyfall)** | 3–12 | 25+ lokatsiya, niqoblanish, savol-javob va josusni topish. |
 | 🐊 **Alias / Krokodil** | 2–20 | Guruhda tezkor so‘z tushuntirish, taqiqlangan so‘zlar va ochkolar poygasi. |
 | 💣 **Portlovchi Bomba** | 2–8 | Exploding Kittens uslubidagi xavfli karta o‘yini. |
+| 🏔️ **Faqat Tepaga! (Only Up)** | 1 | 2000 metrlik 3D parkur: jetpack, Slow-Mo va kosmos bosqichlari (Mini App’da). |
 
 ### 🛡️ Bunker
 
@@ -139,6 +140,18 @@ Mini App Telegram ichida ochiladi va mobil ekranga moslashadi. Quyida lokal demo
 - Har bir o‘yinchida bitta Defuse va to‘rtta harakat kartasi.
 - Qo‘shimcha defuse, ko‘rish va kartani o‘g‘irlash mexanikalari.
 - 2–8 o‘yinchi uchun tez va dinamik partiyalar.
+
+### 🏔️ Faqat Tepaga! (Only Up)
+
+- **Yakka o‘yinchi 3D parkur:** katalogdagi «Faqat Tepaga!» tugmasi `Mini App/onlyup/` sahifasini ochadi, xona kodi kerak emas.
+- **2000 metr:** 0–1000 m — O‘tloq, Shahar, Bulutlar va Stratosfera; 1000–2000 m — Oy orbitasi, Mars, Saturn va Galaktika cho‘qqisi.
+- **Mexanikalar:** sakrash / 2x sakrash, 50 metrlik jetpack, Slow-Mo, havo halqalari, yashirin sandiqlar, golografik ko‘priklar, lazerlar va qora tuynuklar.
+- **Boshqaruv:** mobil joystik hamda SAKRA / Jetpack / Slow-Mo tugmalari; kompyuterda `WASD`, `Space`, `F`, `T`, `Q/E`, `R`.
+- **Do‘kon:** uchta lobbida (0 m, 1000 m, 2000 m) qahramonlar, jetpack va doimiy kuchaytirishlar.
+- **Saqlash:** tangalar, rekord, FOV va sezgirlik `localStorage` da — bu serverdagi balansga bog‘lanmagan, qurilmaga tegishli.
+- **Resurslar lokal:** three.js r128, GLTFLoader, 12 ta GLB model va 4 ta musiqa treki `webapp/onlyup/` ichida; tashqi CDN’ga bog‘liqlik yo‘q (faqat rasmiy `telegram.org` WebApp SDK).
+- **Telegram integratsiyasi:** `Telegram.WebApp.expand()`, Back Button, «← Orqaga» tugmasi va `Escape` — hammasi Mini App’ga qaytaradi.
+- **Atributsiya:** musiqa — Kevin MacLeod (incompetech.com), CC BY 4.0; three.js — MIT; GLB modellar — three.js va Khronos `glTF-Sample-Assets` namunaviy aktivlari.
 
 ---
 
@@ -232,7 +245,7 @@ Ramka va unvonlar Mini App profilida, reytingda va guruh xabarlarida ko‘rinadi
 
 
 > Yangilanish: **turnirlar va o‘yinlar vitrinasi ham to‘liq uch tilli.** `bot/handlers/tournaments.py` dagi afisha, tugmalar, `/new_tournament` javoblari, ro‘yxatdan o‘tish tasdig‘i, xona havolasi va 15 daqiqalik eslatma — barchasi `core/i18n_texts.py` dagi `tourn_*` kalitlari orqali UZ/RU/EN da beriladi (xona havolasi va eslatma har bir qatnashchining tilida yuboriladi). `bot/handlers/games_catalog.py` endi eski UZ konstantalarini saqlamaydi — matn bevosita `core/i18n_texts.py` dagi `catalog_*` kalitlaridan olinadi, testlar ham to‘g‘ridan-to‘g‘ri shu kalitlarga tayanadi.
-- **Qamrov:** bot lug‘ati `core/i18n.py` — 375 matn va 14 tugma, har biri `uz`/`ru`/`en` da to‘liq; Mini App `webapp/js/i18n.js` — 79 kalit uch tilda bir xil (`tr()` chaqiruvlari: 58); `webapp/js/i18n-phrases.js` — 578 qator, har biri 3 ustun; o‘yin kartalari (`game_<slug>_name/_desc`) ham 3 tilda.
+- **Qamrov:** bot lug‘ati `core/i18n.py` — 377 matn va 14 tugma, har biri `uz`/`ru`/`en` da to‘liq; Mini App `webapp/js/i18n.js` — 81 kalit uch tilda bir xil (`tr()` chaqiruvlari: 58); `webapp/js/i18n-phrases.js` — 578 qator, har biri 3 ustun; o‘yin kartalari (`game_<slug>_name/_desc`) ham 3 tilda.
 - **Tekshirish:** `python scripts/i18n_audit.py` — lug‘atlar, Mini App kalitlari, `tr()` chaqiruvlari va jadval ustunlarini tekshiradi (xato bo‘lsa `exit 1`), bot ichidagi tarjima qilinmagan matnlarni ogohlantirish sifatida sanaydi (endi faqat kod ichidagi matnlar: docstring va `logger` satrlari hisobga olinmaydi). Hozir `bot/handlers/tournaments.py` va `bot/handlers/games_catalog.py` da literal **0**; qolgan 169 literal asosan `bot/handlers/admin.py` (137) va `bot/main.py` (13) da. `tests/test_i18n_coverage.py` va `tests/test_i18n_buttons.py` buni CI’da qo‘riqlaydi — ikkinchisi har bir klaviatura tugmasining uch tildagi matnini haqiqiy handler filtrlaridan o‘tkazib tekshiradi (bir tilli `F.text == "..."` filtrlari ham taqiqlangan).
 - **Ma’lum cheklov:** admin panel (`bot/handlers/admin.py`), turnirlar (`bot/handlers/tournaments.py`) va BotFather tavsiflari (`bot/main.py`) matnlari hozircha faqat o‘zbekcha. Guruh o‘yinlari to‘liq uch tilli; qolgan literal ro‘yxatini audit skripti har safar ko‘rsatadi.
 - **Yagona bootstrap:** `GET /api/bootstrap?user_id=X` profil, tangalar, kunlik bonus/streak, missiyalar, faol turnir, inventar, do‘kon va o‘yinlar ro‘yxatini **bitta** javobda qaytaradi; ichkarida `asyncio.gather` bilan parallel yig‘iladi.
@@ -318,6 +331,7 @@ Natijalar va sovrin fondi yangilanadi
 | API routerlari | `api/routers/` — `profile.py`, `shop.py`, `games.py`, `tournaments.py`, `misc.py` | REST va WebSocket endpointlari (URL yo‘llari o‘zgarishsiz). Har bir modul umumiy yordamchilarni `api/deps.py` dan **aniq nomlar bilan** import qiladi (`from api.deps import (...)`), yulduzchali import yo‘q — nomlar ko‘rinadi va lint/IDE ishlaydi. |
 | Iqtisod | `core/economy.py`, `core/shop.py` | Balans, to‘lovlar, inventar. |
 | O‘yinlar | `games/` | Mafiya, Spyfall, Alias, Bomba. |
+| Solo parkur | `webapp/onlyup/` | «Faqat Tepaga!» 3D sahifasi, lokal modellar va audio. |
 | Bunker | `engine/game_manager.py` | Xonalar, raundlar, ovoz berish. |
 | Turnirlar | `core/tournaments.py` | Bracket, sovrin, room link. |
 | Mini App | `webapp/index.html` | Foydalanuvchi interfeysi. |
@@ -614,6 +628,7 @@ Telegram_oyin/
 │   └── bomb/                # Portlovchi Bomba engine
 ├── webapp/
 │   ├── index.html           # Telegram Mini App
+│   ├── onlyup/              # Faqat Tepaga! (3D parkur: vendor, models, audio)
 │   └── assets/              # Rasmlar va statik fayllar
 ├── tests/                   # 590+ unit va integratsion test
 ├── run.py                   # Uvicorn ishga tushirish nuqtasi

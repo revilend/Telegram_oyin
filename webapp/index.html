@@ -3869,7 +3869,12 @@
           slug: "bomb", name: "Portlovçi Bomba", icon: "bomb", status: "active", players: "2–8",
           image: "assets/images/bomb/bomb.png", tag: "2-8 öyinçi • Yangi",
           description: "Karta öyini: Bombani zararsizlantir, raqiblarga hujum qil va tirik qol!"
-}
+        },
+        {
+          slug: "onlyup", name: "Faqat Tepaga!", icon: "mountain", status: "active", players: "1",
+          image: "onlyupgame.png", mode: "solo", tag: "1 öyinçi • 3D parkur",
+          description: "0 metrdan 2000 metrgacha 3D parkur: sakra, jetpack bilan uch va çoqqini zabt et."
+        }
       ];
 
       var app = document.getElementById("app");
@@ -8198,7 +8203,7 @@ function leaderboardHtml() {
 
       function gamesTabHtml() {
         return tabHeadHtml("STOL ÖYINLARI", tr("games_title", "Öyinlar"), tr("games_sub", "Döstlar bilan birga öynang. Xona kodi yoki guruh havolasi orqali kiring.")) +
-          '<div class="section-title flex items-center justify-between px-1"><h2>' + tr("games_count", "5 ta öyin mavjud") + '</h2><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">Faol (5)</span></div>' +
+          '<div class="section-title flex items-center justify-between px-1"><h2>' + tr("games_count", "6 ta öyin mavjud") + '</h2><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">Faol (6)</span></div>' +
           GAMES.map(gameCardHtml).join("") +
           '<section class="card-glass overflow-hidden w-full p-4 join-card" id="join-panel">' +
             '<div class="block-head" style="margin-top:0"><h2>' + tr("join_by_code", "Xona kodi bilan kiriş") + '</h2><span>' + lucideIcon("key-round") + '</span></div>' +
@@ -8351,7 +8356,7 @@ function leaderboardHtml() {
             '</header>' +
             '<main class="fade hub-main pb-28">' +
               tabHeadHtml("STOL ÖYINLARI", "Öyinlar", "Döstlar bilan birga öynang. Xona kodi yoki guruh havolasi orqali kiring.") +
-              '<div class="section-title flex items-center justify-between px-1"><h2>5 ta öyin mavjud</h2><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">Faol (5)</span></div>' +
+              '<div class="section-title flex items-center justify-between px-1"><h2>6 ta öyin mavjud</h2><span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">Faol (6)</span></div>' +
               cards +
             '</main>' + bottomNavHtml();
           refreshLucide();
@@ -8514,14 +8519,19 @@ function leaderboardHtml() {
         var isSpy = game.slug === "spyfall";
         var isAlias = game.slug === "alias";
         var isBomb = game.slug === "bomb";
-        var playAction = isMafia ? "open-mafia" : (isSpy ? "open-spyfall" : (isAlias ? "open-alias" : (isBomb ? "open-bomb" : "open-bunker")));
-        var actions = active
-          ? '<div class="game-actions">' +
-              '<button class="play-btn" data-act="' + playAction + '">' + tr("play", "Öynaş") + '</button>' +
+        var isOnlyUp = game.slug === "onlyup";
+        // Solo o'yinlarda matchmaking yo'q: faqat "Öynaş" tugmasi.
+        var solo = game.mode === "solo";
+        var playAction = isOnlyUp ? "open-onlyup" : (isMafia ? "open-mafia" : (isSpy ? "open-spyfall" : (isAlias ? "open-alias" : (isBomb ? "open-bomb" : "open-bunker"))));
+        var matchControls = solo ? "" :
               '<button class="btn small match-btn" data-act="match-join" data-game="' + esc(game.slug) + '">' +
                 icon("users") + ' ' + tr("find_match", "Odam qidiriş") + '</button>' +
               '<div class="match-status" data-match-status="' + esc(game.slug) + '">' +
-                matchStatusHtml(game.slug) + '</div>' +
+                matchStatusHtml(game.slug) + '</div>';
+        var actions = active
+          ? '<div class="game-actions">' +
+              '<button class="play-btn" data-act="' + playAction + '">' + tr("play", "Öynaş") + '</button>' +
+              matchControls +
             '</div>'
           : '<button class="play-btn" disabled>' + tr("soon", "Tez kunda") + '</button>';
         return '<article class="game-card ' + (active ? "active" : "") + '">' +
@@ -9888,6 +9898,9 @@ function leaderboardHtml() {
           view.aliasEntry = true;
           renderHub();
           syncModalBackButton();
+        } else if (act === "open-onlyup") {
+          // Alohida sahifa: StaticFiles "/" mount'i orqali /onlyup/ da xizmat qiladi.
+          window.location.href = "onlyup/";
         } else if (act === "open-bomb") {
           view.bombEntry = true;
           renderHub();
