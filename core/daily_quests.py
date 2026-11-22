@@ -203,12 +203,19 @@ def _load_state(store: Any, user_id: int) -> tuple[dict[str, Any], Any]:
             cached = _MEMORY_STATES.get(key)
             if cached:
                 state = dict(cached)
-    if not state or state.get("day") != day:
+    created = not state or state.get("day") != day
+    if created:
         state = _new_state(account, day)
     state.setdefault("baseline", {})
     state.setdefault("events", {})
     state.setdefault("claimed", [])
     state.setdefault("keys", _pick_keys(uid, day))
+    if created:
+        # Baseline kun boshida bir marta qayd etilishi shart: saqlanmasa har
+        # o'qishda qayta hisoblanadi va hisoblagichga bog'liq topshiriqlar
+        # (``games_played``, ``wins``, ``referral_count``) progressi doim 0
+        # bo'lib qoladi.
+        _save_state(store, uid, state)
     return state, account
 
 
