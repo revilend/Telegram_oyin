@@ -509,3 +509,59 @@ values (6418438641, 'frame_fire_dragon', 1, true)
 on conflict (user_id, item_slug) do update set
     quantity = greatest(public.user_inventory.quantity, 1),
     is_equipped = true;
+
+-- ---------------------------------------------------------------------
+-- «Faqat Tepaga!» (Only Up): rekordlar, runlar va tanga ledgeri
+-- ---------------------------------------------------------------------
+-- `onlyup_best` — eng baland nuqta (metr), `onlyup_speedrun` — 200 m
+-- speedrun vaqti (soniya), `onlyup_runs` — qabul qilingan runlar soni,
+-- `onlyup_coins_lifetime` — Only Up'dan umr bo'yi olingan tanga.
+alter table public.users
+    add column if not exists onlyup_best numeric(8,1) not null default 0,
+alter table public.users
+    add column if not exists onlyup_speedrun numeric(8,2) not null default 0,
+alter table public.users
+    add column if not exists onlyup_runs integer not null default 0,
+alter table public.users
+    add column if not exists onlyup_coins_lifetime integer not null default 0;
+
+-- Runlar: `open` → `finished` | `rejected` | `expired`. `result` — finish
+-- javobining nusxasi, takroriy so'rovda aynan o'sha natija qaytadi.
+create table if not exists public.onlyup_runs (
+    run_id        uuid primary key,
+    telegram_id   bigint not null,
+    mode          text not null default 'classic',
+    status        text not null default 'open',
+    started_at    timestamptz not null default now(),
+    finished_at   timestamptz,
+    height        numeric(8,1),
+    coins_client  integer,
+    coins_awarded integer not null default 0,
+    coins_capped  boolean not null default false,
+    duration      numeric(8,1),
+    falls         integer,
+    suspect       boolean not null default false,
+    reason        text not null default '',
+    result        jsonb not null default '{}'::jsonb,
+    created_at    timestamptz not null default now()
+);
+
+create index if not exists onlyup_runs_user_time
+    on public.onlyup_runs (telegram_id, started_at desc);
+create index if not exists onlyup_runs_status_time
+    on public.onlyup_runs (status, finished_at desc);
+
+-- Tanga ledgeri: `(source, ref)` unikal, ya'ni bir run uchun ikki marta
+-- to'lov texnik jihatdan imkonsiz. Hozir faqat Only Up yozadi.
+create table if not exists public.coin_transactions (
+    id          bigserial primary key,
+    telegram_id bigint not null,
+    amount      integer not null,
+    source      text not null default 'onlyup',
+    ref         text not null,
+    created_at  timestamptz not null default now(),
+    unique (source, ref)
+);
+
+create index if not exists coin_transactions_user_idx
+    on public.coin_transactions (telegram_id, created_at desc);

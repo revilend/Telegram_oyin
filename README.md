@@ -148,10 +148,10 @@ Mini App Telegram ichida ochiladi va mobil ekranga moslashadi. Quyida lokal demo
 - **Mexanikalar:** sakrash / 2x sakrash, 50 metrlik jetpack, Slow-Mo, havo halqalari, yashirin sandiqlar, golografik ko‘priklar, lazerlar va qora tuynuklar.
 - **Boshqaruv:** mobil joystik hamda SAKRA / Jetpack / Slow-Mo tugmalari; kompyuterda `WASD`, `Space`, `F`, `T`, `Q/E`, `R`.
 - **Do‘kon:** uchta lobbida (0 m, 1000 m, 2000 m) qahramonlar, jetpack va doimiy kuchaytirishlar.
-- **Saqlash:** tangalar, rekord, FOV va sezgirlik `localStorage` da — bu serverdagi balansga bog‘lanmagan, qurilmaga tegishli.
+- **Saqlash:** tangalar, rekord, FOV va sezgirlik `localStorage` da — qurilmaga tegishli; server tomonda esa run natijalari va rekord alohida saqlanadi (quyidagi band).
 - **Resurslar lokal:** three.js r128, GLTFLoader, 12 ta GLB model va 4 ta musiqa treki `webapp/onlyup/` ichida; tashqi CDN’ga bog‘liqlik yo‘q (faqat rasmiy `telegram.org` WebApp SDK). Treklar 96 kbps MP3 ga siqilgan (23,7 MB → 9,7 MB, −59%), davomiyligi va kanallari o‘zgarmagan.
 - **Onlayn maydon:** `/onlyup/` ochilganda brauzer `/api/onlyup/live` WebSocket kanaliga ulanadi (`api/routers/onlyup_live.py`); barcha o‘yinchilar bitta umumiy maydonda bir-birini ko‘radi, ism esa tepasida imzolangan `initData`dan olingan Telegram niki bilan chiziladi. Pozitsiya sekundiga 10 marta yuboriladi, server koordinatalarni chegaralaydi (±120 m, 0–2100 m), 25 xabar/s limiti va 45 s jim ulanish uzilishi bor.
-- **Telegram integratsiyasi:** `Telegram.WebApp.expand()`, Back Button, «← Orqaga» tugmasi va `Escape` — hammasi Mini App’ga qaytaradi.
+- **Server natijalari (shadow):** `POST /api/onlyup/run/start`, `POST /api/onlyup/run/finish`, `GET /api/onlyup/state`, `GET /api/onlyup/leaderboard` (`api/routers/onlyup.py`, `core/onlyup.py`). Har bir run HMAC token bilan ochiladi va faqat bir marta qabul qilinadi; anti-cheat balandlikni 0–2000 m, davomiylikni 5–7200 s va `height ≤ 9.4 × duration` bilan chegaralaydi, tanga shifti `2.2 × height + 80` va kuniga `ONLYUP_DAILY_COIN_CAP` (3000), har bir to‘lov `coin_transactions` ledgerida `(source='onlyup', ref=run_id)` unikal yozuvi bilan turadi. `ONLYUP_AWARD_ENABLED=false` (standart) — shadow rejim: runlar qabul qilinadi va rekord yangilanadi, lekin balans o‘zgarmaydi.
 - **Atributsiya:** musiqa — Kevin MacLeod (incompetech.com), CC BY 4.0; three.js — MIT; GLB modellar — three.js va Khronos `glTF-Sample-Assets` namunaviy aktivlari.
 
 ---

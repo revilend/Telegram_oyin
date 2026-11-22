@@ -40,7 +40,7 @@ from api.deps import (
     setup_persistence,
     spyfall_router,
 )
-from api.routers import games, misc, onlyup_live, profile, shop, tournaments
+from api.routers import games, misc, onlyup, onlyup_live, profile, shop, tournaments
 from bot.config import get_config
 from bot.handlers import mafia_group as mafia_bot, tournaments as tournaments_handler
 from bot.localized import LocalizedBot
@@ -386,6 +386,7 @@ app.include_router(profile.router)
 app.include_router(shop.router)
 app.include_router(tournaments.router)
 app.include_router(games.router)
+app.include_router(onlyup.router)
 app.include_router(onlyup_live.router)
 
 
